@@ -1,0 +1,17 @@
+23664 listings after cleaning: 18938 train / 4726 test, CLIP features: yes
+
+== stacking ensemble ==
+  LightGBM       CV RMSE 0.4209   test RMSE 0.4390
+  XGBoost        CV RMSE 0.4197   test RMSE 0.4399
+  CatBoost       CV RMSE 0.4179   test RMSE 0.4392
+  MLP            CV RMSE 0.4820   test RMSE 0.4859
+  Stack (Ridge)  CV RMSE 0.4143   test RMSE 0.4371
+
+== ablation (LightGBM) ==
+  tabular                    CV 0.4884  test 0.4962  (38 features)
+  + location                 CV 0.4574  test 0.4673  (42 features)
+  + text scores              CV 0.4375  test 0.4544  (47 features)
+  + CLIP luxury score        CV 0.4280  test 0.4445  (48 features)
+  + CLIP embedding PCA-16    CV 0.4209  test 0.4390  (64 features)
+
+Saved results/metrics.json (9.7 min)

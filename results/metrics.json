@@ -1,0 +1,142 @@
+{
+  "data": {
+    "n_listings": 23664,
+    "n_train": 18938,
+    "n_test": 4726,
+    "n_hosts": 8060,
+    "median_price_try": 3718.835
+  },
+  "baseline_train_mean_test_rmse": 0.7307831242616264,
+  "ensemble": {
+    "n_features": 64,
+    "models": {
+      "LightGBM": {
+        "cv_rmse": 0.42092744991018965,
+        "test_rmse": 0.4389724724510807
+      },
+      "XGBoost": {
+        "cv_rmse": 0.4196835673593732,
+        "test_rmse": 0.4399330466454296
+      },
+      "CatBoost": {
+        "cv_rmse": 0.4178753259978929,
+        "test_rmse": 0.4392179569907323
+      },
+      "MLP": {
+        "cv_rmse": 0.4819637444913591,
+        "test_rmse": 0.485871783179018
+      },
+      "Stack (Ridge)": {
+        "cv_rmse": 0.41434330449308276,
+        "test_rmse": 0.43705665134494537,
+        "weights": {
+          "LightGBM": 0.1729974839800974,
+          "XGBoost": 0.32510180947116396,
+          "CatBoost": 0.46175926395748945,
+          "MLP": 0.06163343583575909
+        }
+      }
+    },
+    "test_extra": {
+      "mae_try": 1446.4844488421354,
+      "r2_log": 0.6410586349506026,
+      "median_ape": 0.23703090122727521,
+      "share_within_25pct": 0.5186203977994075,
+      "share_within_50pct": 0.8061785865425307
+    },
+    "lgbm_importance": {
+      "accommodates": 7649.824538320303,
+      "bedrooms": 9131.703977985308,
+      "beds": 641.4992210008204,
+      "minimum_nights": 19845.091972738504,
+      "maximum_nights": 495.8617602735758,
+      "availability_30": 515.9382409751415,
+      "availability_60": 470.14986646175385,
+      "availability_90": 661.5903903655708,
+      "availability_365": 1108.4970891810954,
+      "number_of_reviews": 260.1745079793036,
+      "number_of_reviews_ltm": 299.83942921087146,
+      "number_of_reviews_l30d": 100.86115820892155,
+      "reviews_per_month": 1254.6140102213249,
+      "review_scores_rating": 810.5334388278425,
+      "review_scores_accuracy": 606.5559697560966,
+      "review_scores_cleanliness": 874.7107184156775,
+      "review_scores_checkin": 347.1757263634354,
+      "review_scores_communication": 249.7569515760988,
+      "review_scores_location": 1374.1201393874362,
+      "review_scores_value": 333.5214698538184,
+      "host_listings_count": 1132.4529098384082,
+      "calculated_host_listings_count": 822.2167884372175,
+      "calculated_host_listings_count_entire_homes": 616.8306129798293,
+      "calculated_host_listings_count_private_rooms": 636.2707739975303,
+      "calculated_host_listings_count_shared_rooms": 56.84416015353054,
+      "latitude": 1926.1543617304415,
+      "longitude": 2849.2246478339657,
+      "host_is_superhost": 188.44710518233478,
+      "host_has_profile_pic": 135.8314982894808,
+      "host_identity_verified": 21.52614049986005,
+      "has_availability": 0.0,
+      "bathrooms": 3235.860542492941,
+      "bathrooms_shared": 395.59924692846835,
+      "host_experience_years": 2024.9303121436387,
+      "room_entire": 944.6703670807183,
+      "room_private": 35.93134121969342,
+      "room_hotel": 109.42260038480163,
+      "room_shared": 86.7187015041709,
+      "n_amenities": 1009.1729098036885,
+      "description_length": 1033.1810303591192,
+      "location_score": 1469.2635458959267,
+      "image_luxury_score": 3772.634436696768,
+      "name_score": 7950.731305260211,
+      "description_score": 4009.7715828204527,
+      "host_about_score": 2004.8763890191913,
+      "property_type_score": 6945.473878433928,
+      "amenities_score": 2416.1876609083265,
+      "neighbourhood_score": 1449.9403711538762,
+      "clip_pc0": 1545.0794829968363,
+      "clip_pc1": 1015.2384040141478,
+      "clip_pc2": 4803.505044148304,
+      "clip_pc3": 782.8637351011857,
+      "clip_pc4": 892.0707109086215,
+      "clip_pc5": 832.5165787357837,
+      "clip_pc6": 1593.769807079807,
+      "clip_pc7": 833.0401660297066,
+      "clip_pc8": 914.0943330386654,
+      "clip_pc9": 1222.287274459377,
+      "clip_pc10": 884.2801991170272,
+      "clip_pc11": 810.8983291815966,
+      "clip_pc12": 771.6672303061932,
+      "clip_pc13": 876.5742397811264,
+      "clip_pc14": 983.1097808219492,
+      "clip_pc15": 867.6640849225223
+    }
+  },
+  "ablation": {
+    "tabular": {
+      "cv_rmse": 0.48835514522898155,
+      "test_rmse": 0.4962465135247185,
+      "n_features": 38
+    },
+    "+ location": {
+      "cv_rmse": 0.4574373164997483,
+      "test_rmse": 0.46728797823433654,
+      "n_features": 42
+    },
+    "+ text scores": {
+      "cv_rmse": 0.4374956992309138,
+      "test_rmse": 0.4543675085667422,
+      "n_features": 47
+    },
+    "+ CLIP luxury score": {
+      "cv_rmse": 0.42796534686652893,
+      "test_rmse": 0.44448253489304446,
+      "n_features": 48
+    },
+    "+ CLIP embedding PCA-16": {
+      "cv_rmse": 0.42092744991018965,
+      "test_rmse": 0.4389724724510807,
+      "n_features": 64
+    }
+  },
+  "runtime_min": 9.7
+}
